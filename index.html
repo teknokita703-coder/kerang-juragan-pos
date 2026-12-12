@@ -85,7 +85,32 @@ td,th{padding:8px 4px;border-bottom:1px solid #eee;text-align:left}
 <div id="rekap"></div>
 </div>
 <div class="panel">
-<h3>Persentase Potongan Aplikasi</h3>
+
+<div class="panel">
+<h3>Pengeluaran Hari Ini</h3>
+
+<label>Jenis pengeluaran</label>
+<select id="jenisPengeluaran">
+<option>Belanja bahan tambahan</option>
+<option>Gas</option>
+<option>Listrik</option>
+<option>Ongkos kirim</option>
+<option>Plastik dan kemasan</option>
+<option>Lain-lain</option>
+</select>
+
+<label>Keterangan</label>
+<input id="ketPengeluaran" placeholder="Contoh: beli gas 3 kg">
+
+<label>Jumlah rupiah</label>
+<input id="nominalPengeluaran" type="number" min="0" placeholder="Contoh: 25000">
+
+<button class="green" style="width:100%" onclick="simpanPengeluaran()">SIMPAN PENGELUARAN</button>
+
+<div id="daftarPengeluaran"></div>
+</div>
+
+ <h3>Persentase Potongan Aplikasi</h3>
 <table>
 <tr><td>GoFood</td><td>21%</td></tr>
 <tr><td>GrabFood</td><td>21%</td></tr>
