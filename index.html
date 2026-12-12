@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerang Juragan POS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#292929}
+header{background:#991b1b;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:24px}
+header p{margin:7px 0 0;color:#ffe4a3;font-size:13px}
+main{padding:18px;max-width:700px;margin:auto}
+.welcome{font-size:18px;font-weight:bold;margin:5px 0 16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:white;padding:16px;border-radius:13px;box-shadow:0 2px 8px #0000000d}
+.stat small{color:#777}
+.stat h2{margin:10px 0 0;color:#991b1b;font-size:20px}
+.section{margin:24px 0 13px;font-size:17px;font-weight:bold}
+.menus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu{border:0;background:white;padding:19px 12px;border-radius:14px;text-align:left;box-shadow:0 2px 8px #0000000d;cursor:pointer}
+.menu span{font-size:27px}
+.menu strong{display:block;margin-top:10px;font-size:15px}
+.menu small{display:block;margin-top:5px;color:#777}
+.notice{background:#fff3cd;padding:14px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:22px}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+button:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<header>
+<h1>🦀 KERANG JURAGAN</h1>
+<p>POINT OF SALE • SISTEM KASIR</p>
+</header>
+
+<main>
+<div class="welcome">Selamat datang, Juragan! 👋</div>
+
+<div class="stats">
+<div class="stat">
+<small>Omzet Hari Ini</small>
+<h2>Rp0</h2>
+</div>
+<div class="stat">
+<small>Transaksi Hari Ini</small>
+<h2>0</h2>
+</div>
+<div class="stat">
+<small>Total Pengeluaran</small>
+<h2>Rp0</h2>
+</div>
+<div class="stat">
+<small>Laba Bersih</small>
+<h2>Rp0</h2>
+</div>
+</div>
+
+<div class="section">Menu Utama</div>
+
+<div class="menus">
+<button class="menu" onclick="buka('Kasir')">
+<span>🛒</span>
+<strong>Kasir</strong>
+<small>Penjualan produk</small>
+</button>
+
+<button class="menu" onclick="buka('Stok Bahan')">
+<span>📦</span>
+<strong>Stok Bahan</strong>
+<small>Persediaan bahan</small>
+</button>
+
+<button class="menu" onclick="buka('Menu & HPP')">
+<span>🧮</span>
+<strong>Menu & HPP</strong>
+<small>Resep dan modal</small>
+</button>
+
+<button class="menu" onclick="buka('Keuangan')">
+<span>💰</span>
+<strong>Keuangan</strong>
+<small>Pemasukan dan biaya</small>
+</button>
+
+<button class="menu" onclick="buka('Laporan')">
+<span>📊</span>
+<strong>Laporan</strong>
+<small>Rekap keuntungan</small>
+</button>
+
+<button class="menu" onclick="buka('Pengaturan')">
+<span>⚙️</span>
+<strong>Pengaturan</strong>
+<small>Data usaha</small>
+</button>
+</div>
+
+<div class="notice">
+<b>📌 Informasi</b><br>
+Selamat menggunakan Kerang Juragan POS.
+Ini adalah versi awal dashboard. Fitur transaksi,
+stok dan perhitungan HPP akan kita bangun
+secara bertahap.
+</div>
+</main>
+
+<footer>
+Kerang Juragan POS © 2026
+</footer>
+
+<script>
+function buka(menu){
+alert("Menu "+menu+" akan kita buat pada tahap berikutnya!");
+}
+</script>
+</body>
+</html>
