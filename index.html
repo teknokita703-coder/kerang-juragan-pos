@@ -299,7 +299,99 @@ function renderRiwayat(){
  <b>${rupiah(d.total)}</b></div>`;
  }).join(""):"Belum ada transaksi.";
 }
-function render(){
+
+function tanggalHariIni(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function tanggalKey(t){
+  if(t.tanggalISO) return t.tanggalISO;
+  const m = String(t.tanggal || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(!m) return "";
+  return m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
+}
+
+function simpanPengeluaran(){
+  const jenis = document.getElementById("jenisPengeluaran").value;
+  const ket = document.getElementById("ketPengeluaran").value;
+  const nominal = Number(document.getElementById("nominalPengeluaran").value);
+
+  if(nominal <= 0){
+    alert("Masukkan jumlah pengeluaran terlebih dahulu");
+    return;
+  }
+
+  let data = JSON.parse(localStorage.getItem("kj_pengeluaran") || "[]");
+  data.push({
+    tanggal: tanggalHariIni(),
+    jenis: jenis,
+    keterangan: ket,
+    nominal: nominal
+  });
+
+  localStorage.setItem("kj_pengeluaran", JSON.stringify(data));
+
+  document.getElementById("ketPengeluaran").value = "";
+  document.getElementById("nominalPengeluaran").value = "";
+
+  renderLaporan();
+  alert("Pengeluaran berhasil disimpan");
+}
+
+function renderLaporan(){
+  const transaksi = JSON.parse(localStorage.getItem("kj_transaksi") || "[]");
+  const pengeluaran = JSON.parse(localStorage.getItem("kj_pengeluaran") || "[]");
+  const hari = tanggalHariIni();
+
+  const hariIni = transaksi.filter(t => tanggalKey(t) === hari);
+  const biayaHariIni = pengeluaran.filter(p => p.tanggal === hari);
+
+  let omzet = 0, hpp = 0, potongan = 0, laba = 0;
+  let platform = {};
+
+  hariIni.forEach(t => {
+    omzet += Number(t.total || 0);
+    hpp += Number(t.hpp || 0);
+    potongan += Number(t.potongan || 0);
+    laba += Number(t.laba || 0);
+
+    const sumber = t.source || "Lainnya";
+    if(!platform[sumber]) platform[sumber] = 0;
+    platform[sumber] += Number(t.total || 0);
+  });
+
+  let totalBiaya = 0;
+  biayaHariIni.forEach(p => totalBiaya += Number(p.nominal || 0));
+
+  const labaBersih = laba - totalBiaya;
+
+  document.getElementById("rekap").innerHTML = `
+    <p>Jumlah transaksi: <b>${hariIni.length}</b></p>
+    <p>Omzet hari ini: <b>Rp${omzet.toLocaleString("id-ID")}</b></p>
+    <p>HPP: <b>Rp${hpp.toLocaleString("id-ID")}</b></p>
+    <p>Potongan aplikasi: <b>Rp${potongan.toLocaleString("id-ID")}</b></p>
+    <p>Laba sebelum pengeluaran: <b>Rp${laba.toLocaleString("id-ID")}</b></p>
+    <p>Total pengeluaran: <b>Rp${totalBiaya.toLocaleString("id-ID")}</b></p>
+    <hr>
+    <h3>Keuntungan Bersih: Rp${labaBersih.toLocaleString("id-ID")}</h3>
+    <hr>
+    <b>Penjualan per sumber:</b>
+    ${Object.entries(platform).map(([nama,total]) =>
+      `<p>${nama}: Rp${total.toLocaleString("id-ID")}</p>`
+    ).join("")}
+  `;
+
+  document.getElementById("daftarPengeluaran").innerHTML =
+    "<b>Daftar pengeluaran hari ini:</b>" +
+    (biayaHariIni.length
+      ? biayaHariIni.map(p =>
+        `<p>${p.jenis} - ${p.keterangan || "-"}: Rp${Number(p.nominal).toLocaleString("id-ID")}</p>`
+      ).join("")
+      : "<p>Belum ada pengeluaran hari ini.</p>");
+}
+
+ function render(){
  renderMenu();renderKeranjang();renderStok();renderBiaya();renderHpp();renderLaporan();renderRiwayat();
 }
 render();
