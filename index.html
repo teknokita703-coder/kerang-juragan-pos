@@ -3,116 +3,203 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kerang Juragan POS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#292929}
-header{background:#991b1b;color:white;padding:22px 18px;border-radius:0 0 22px 22px}
-header h1{margin:0;font-size:24px}
-header p{margin:7px 0 0;color:#ffe4a3;font-size:13px}
-main{padding:18px;max-width:700px;margin:auto}
-.welcome{font-size:18px;font-weight:bold;margin:5px 0 16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:white;padding:16px;border-radius:13px;box-shadow:0 2px 8px #0000000d}
-.stat small{color:#777}
-.stat h2{margin:10px 0 0;color:#991b1b;font-size:20px}
-.section{margin:24px 0 13px;font-size:17px;font-weight:bold}
-.menus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.menu{border:0;background:white;padding:19px 12px;border-radius:14px;text-align:left;box-shadow:0 2px 8px #0000000d;cursor:pointer}
-.menu span{font-size:27px}
-.menu strong{display:block;margin-top:10px;font-size:15px}
-.menu small{display:block;margin-top:5px;color:#777}
-.notice{background:#fff3cd;padding:14px;border-radius:12px;font-size:13px;line-height:1.5;margin-top:22px}
-footer{text-align:center;color:#888;font-size:12px;padding:20px}
-button:active{transform:scale(.98)}
+body{margin:0;background:#f5f5f5;font-family:Arial;color:#292929}
+header{background:#991b1b;color:white;padding:20px;border-radius:0 0 20px 20px}
+header h2{margin:0}
+header p{color:#ffe3a0;margin-bottom:0}
+main{padding:15px;max-width:750px;margin:auto}
+.stats,.products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card,.product,.panel{background:white;padding:14px;border-radius:13px;box-shadow:0 2px 7px #0001}
+.card small{color:#777}
+.card h3{color:#991b1b;margin-bottom:0}
+h3.section{margin:22px 0 12px}
+button,select{font-size:14px}
+.product button{width:100%;margin-top:10px}
+button{border:0;border-radius:9px;padding:11px;background:#991b1b;color:white;font-weight:bold}
+button:active{opacity:.75}
+.product strong{display:block;margin:9px 0}
+.product small{color:#777}
+.price{color:#991b1b;font-weight:bold}
+select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;background:white;margin:6px 0 12px}
+.cartrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:12px 0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{padding:7px 11px}
+.total{font-size:21px;font-weight:bold;color:#991b1b}
+.full{width:100%;margin-top:12px}
+.secondary{background:#555}
+.danger{background:#b91c1c}
+.hidden{display:none}
+.nav{display:flex;gap:8px;margin:15px 0}
+.nav button{flex:1;background:#555}
+.nav button.active{background:#991b1b}
+.note{font-size:12px;color:#777;line-height:1.5}
 </style>
 </head>
 <body>
 <header>
-<h1>🦀 KERANG JURAGAN</h1>
+<h2>🦀 KERANG JURAGAN</h2>
 <p>POINT OF SALE • SISTEM KASIR</p>
 </header>
-
 <main>
-<div class="welcome">Selamat datang, Juragan! 👋</div>
-
 <div class="stats">
-<div class="stat">
-<small>Omzet Hari Ini</small>
-<h2>Rp0</h2>
-</div>
-<div class="stat">
-<small>Transaksi Hari Ini</small>
-<h2>0</h2>
-</div>
-<div class="stat">
-<small>Total Pengeluaran</small>
-<h2>Rp0</h2>
-</div>
-<div class="stat">
-<small>Laba Bersih</small>
-<h2>Rp0</h2>
-</div>
+<div class="card"><small>Omzet Hari Ini</small><h3 id="omzet">Rp0</h3></div>
+<div class="card"><small>Transaksi Hari Ini</small><h3 id="jumlah">0</h3></div>
 </div>
 
-<div class="section">Menu Utama</div>
-
-<div class="menus">
-<button class="menu" onclick="buka('Kasir')">
-<span>🛒</span>
-<strong>Kasir</strong>
-<small>Penjualan produk</small>
-</button>
-
-<button class="menu" onclick="buka('Stok Bahan')">
-<span>📦</span>
-<strong>Stok Bahan</strong>
-<small>Persediaan bahan</small>
-</button>
-
-<button class="menu" onclick="buka('Menu & HPP')">
-<span>🧮</span>
-<strong>Menu & HPP</strong>
-<small>Resep dan modal</small>
-</button>
-
-<button class="menu" onclick="buka('Keuangan')">
-<span>💰</span>
-<strong>Keuangan</strong>
-<small>Pemasukan dan biaya</small>
-</button>
-
-<button class="menu" onclick="buka('Laporan')">
-<span>📊</span>
-<strong>Laporan</strong>
-<small>Rekap keuntungan</small>
-</button>
-
-<button class="menu" onclick="buka('Pengaturan')">
-<span>⚙️</span>
-<strong>Pengaturan</strong>
-<small>Data usaha</small>
-</button>
+<div class="nav">
+<button id="navKasir" class="active" onclick="halaman('kasir')">Kasir</button>
+<button id="navRiwayat" onclick="halaman('riwayat')">Riwayat</button>
 </div>
 
-<div class="notice">
-<b>📌 Informasi</b><br>
-Selamat menggunakan Kerang Juragan POS.
-Ini adalah versi awal dashboard. Fitur transaksi,
-stok dan perhitungan HPP akan kita bangun
-secara bertahap.
+<section id="kasir">
+<h3 class="section">Pilih Menu Seafood</h3>
+<div class="products" id="products"></div>
+
+<h3 class="section">Keranjang Pesanan</h3>
+<div class="panel">
+<div id="cart"></div>
+<p>Total Pembayaran</p>
+<div class="total" id="total">Rp0</div>
+
+<h3 class="section">Sumber Pesanan</h3>
+<select id="sumber">
+<option>Penjualan Langsung</option>
+<option>GoFood</option>
+<option>GrabFood</option>
+<option>ShopeeFood</option>
+</select>
+
+<h3 class="section">Metode Pembayaran</h3>
+<select id="bayar">
+<option>Tunai</option>
+<option>Transfer</option>
+<option>QRIS</option>
+</select>
+
+<button class="full" onclick="simpan()">SIMPAN TRANSAKSI</button>
+<button class="full secondary" onclick="kosongkan()">Kosongkan Keranjang</button>
 </div>
+</section>
+
+<section id="riwayat" class="hidden">
+<h3 class="section">Riwayat Penjualan</h3>
+<div id="history"></div>
+</section>
+
+<p class="note">Kerang Juragan POS • Versi 1.0</p>
 </main>
 
-<footer>
-Kerang Juragan POS © 2026
-</footer>
-
 <script>
-function buka(menu){
-alert("Menu "+menu+" akan kita buat pada tahap berikutnya!");
+const menu=[
+["Kerang Hijau Saus Padang 500 g",25000],
+["Kerang Dara Saus Padang 500 g",38000],
+["Mix Hijau 300 g + Dara 250 g",50000],
+["Mix Komplit + Kepiting + Udang + Cumi",80000],
+["Mix Hijau + Dara + Kepiting",65000],
+["Mix Hijau + Dara + Udang",65000],
+["Mix Hijau + Dara + Cumi",65000]
+];
+
+let cart={};
+let transaksi=JSON.parse(localStorage.getItem("kj_transaksi")||"[]");
+const rupiah=n=>"Rp"+Number(n).toLocaleString("id-ID");
+
+function tampilMenu(){
+ document.getElementById("products").innerHTML=menu.map((m,i)=>`
+ <div class="product">
+ <small>MENU ${i+1}</small>
+ <strong>${m[0]}</strong>
+ <div class="price">${rupiah(m[1])}</div>
+ <button onclick="tambah(${i})">+ TAMBAH</button>
+ </div>`).join("");
 }
+
+function tambah(i){
+ cart[i]=(cart[i]||0)+1;
+ tampilCart();
+}
+
+function ubah(i,n){
+ cart[i]=(cart[i]||0)+n;
+ if(cart[i]<=0)delete cart[i];
+ tampilCart();
+}
+
+function totalHarga(){
+ return Object.keys(cart).reduce((s,i)=>s+menu[i][1]*cart[i],0);
+}
+
+function tampilCart(){
+ let isi=Object.keys(cart);
+ document.getElementById("cart").innerHTML=isi.length?isi.map(i=>`
+ <div class="cartrow">
+ <div>${menu[i][0]}<br><b>${rupiah(menu[i][1]*cart[i])}</b></div>
+ <div class="qty">
+ <button onclick="ubah(${i},-1)">−</button>
+ ${cart[i]}
+ <button onclick="ubah(${i},1)">+</button>
+ </div>
+ </div>`).join(""):"Keranjang masih kosong.";
+ document.getElementById("total").textContent=rupiah(totalHarga());
+}
+
+function kosongkan(){
+ cart={};
+ tampilCart();
+}
+
+function simpan(){
+ if(!Object.keys(cart).length){
+ alert("Pilih menu terlebih dahulu!");
+ return;
+ }
+ const data={
+ id:Date.now(),
+ tanggal:new Date().toISOString(),
+ sumber:document.getElementById("sumber").value,
+ bayar:document.getElementById("bayar").value,
+ total:totalHarga(),
+ item:Object.keys(cart).map(i=>({
+ nama:menu[i][0],jumlah:cart[i],harga:menu[i][1]
+ }))
+ };
+ transaksi.push(data);
+ localStorage.setItem("kj_transaksi",JSON.stringify(transaksi));
+ alert("Transaksi berhasil disimpan! Total "+rupiah(data.total));
+ kosongkan();
+ tampilSemua();
+}
+
+function tampilSemua(){
+ let hari=new Date().toDateString();
+ let hariIni=transaksi.filter(t=>new Date(t.tanggal).toDateString()===hari);
+ document.getElementById("omzet").textContent=rupiah(hariIni.reduce((s,t)=>s+t.total,0));
+ document.getElementById("jumlah").textContent=hariIni.length;
+ document.getElementById("history").innerHTML=transaksi.length?
+ [...transaksi].reverse().map(t=>`
+ <div class="panel" style="margin-bottom:10px">
+ <b>${rupiah(t.total)}</b>
+ <p>${new Date(t.tanggal).toLocaleString("id-ID")}</p>
+ <p>${t.sumber} • ${t.bayar}</p>
+ ${t.item.map(x=>x.nama+" × "+x.jumlah).join("<br>")}
+ </div>`).join(""):"Belum ada transaksi.";
+}
+
+function halaman(p){
+ document.getElementById("kasir").classList.toggle("hidden",p!=="kasir");
+ document.getElementById("riwayat").classList.toggle("hidden",p!=="riwayat");
+ document.getElementById("navKasir").classList.toggle("active",p==="kasir");
+ document.getElementById("navRiwayat").classList.toggle("active",p==="riwayat");
+}
+tampilMenu();
+tampilCart();
+tampilSemua();
 </script>
 </body>
 </html>
+
+
