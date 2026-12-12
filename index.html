@@ -3,203 +3,173 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kerang Juragan POS</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f5f5;font-family:Arial;color:#292929}
-header{background:#991b1b;color:white;padding:20px;border-radius:0 0 20px 20px}
-header h2{margin:0}
-header p{color:#ffe3a0;margin-bottom:0}
-main{padding:15px;max-width:750px;margin:auto}
-.stats,.products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card,.product,.panel{background:white;padding:14px;border-radius:13px;box-shadow:0 2px 7px #0001}
-.card small{color:#777}
-.card h3{color:#991b1b;margin-bottom:0}
-h3.section{margin:22px 0 12px}
-button,select{font-size:14px}
-.product button{width:100%;margin-top:10px}
-button{border:0;border-radius:9px;padding:11px;background:#991b1b;color:white;font-weight:bold}
-button:active{opacity:.75}
-.product strong{display:block;margin:9px 0}
-.product small{color:#777}
-.price{color:#991b1b;font-weight:bold}
-select{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;background:white;margin:6px 0 12px}
-.cartrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:12px 0}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{padding:7px 11px}
-.total{font-size:21px;font-weight:bold;color:#991b1b}
-.full{width:100%;margin-top:12px}
-.secondary{background:#555}
-.danger{background:#b91c1c}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0;color:#222}
+header{background:#b71c1c;color:white;padding:18px;text-align:center}
+nav{display:flex;background:#8e1515}
+nav button{flex:1;padding:13px 5px;border:0;background:none;color:white;font-weight:bold}
+main{padding:14px;max-width:800px;margin:auto}
+.panel{background:white;padding:14px;border-radius:10px;margin-bottom:13px;box-shadow:0 1px 4px #ddd}
+h2{font-size:18px;margin:5px 0 12px}
+.menuitem{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:11px 0}
+button{cursor:pointer;border:0;border-radius:7px;padding:9px 12px;background:#b71c1c;color:white}
+button.secondary{background:#555}
+button.green{background:#16833b}
+input,select{padding:10px;border:1px solid #ccc;border-radius:7px;width:100%;margin:5px 0}
+.small{font-size:12px;color:#666}
+.price{font-weight:bold;color:#b71c1c}
+.total{font-size:22px;font-weight:bold}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
 .hidden{display:none}
-.nav{display:flex;gap:8px;margin:15px 0}
-.nav button{flex:1;background:#555}
-.nav button.active{background:#991b1b}
-.note{font-size:12px;color:#777;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 4px;border-bottom:1px solid #eee;text-align:left}
 </style>
 </head>
 <body>
-<header>
-<h2>🦀 KERANG JURAGAN</h2>
-<p>POINT OF SALE • SISTEM KASIR</p>
-</header>
+<header><h2>🦪 KERANG JURAGAN</h2><div>Kasir • Stok • HPP</div></header>
+<nav>
+<button onclick="halaman('kasir')">KASIR</button>
+<button onclick="halaman('stok')">STOK & HPP</button>
+<button onclick="halaman('riwayat')">RIWAYAT</button>
+</nav>
 <main>
-<div class="stats">
-<div class="card"><small>Omzet Hari Ini</small><h3 id="omzet">Rp0</h3></div>
-<div class="card"><small>Transaksi Hari Ini</small><h3 id="jumlah">0</h3></div>
-</div>
-
-<div class="nav">
-<button id="navKasir" class="active" onclick="halaman('kasir')">Kasir</button>
-<button id="navRiwayat" onclick="halaman('riwayat')">Riwayat</button>
-</div>
 
 <section id="kasir">
-<h3 class="section">Pilih Menu Seafood</h3>
-<div class="products" id="products"></div>
-
-<h3 class="section">Keranjang Pesanan</h3>
 <div class="panel">
-<div id="cart"></div>
-<p>Total Pembayaran</p>
-<div class="total" id="total">Rp0</div>
+<h2>Daftar Menu</h2>
+<div id="daftarMenu"></div>
+</div>
+<div class="panel">
+<h2>Keranjang</h2>
+<div id="keranjang">Belum ada pesanan.</div>
+<hr>
+<label>Sumber pesanan</label>
+<select id="sumber"><option>Langsung</option><option>GoFood</option><option>GrabFood</option><option>ShopeeFood</option></select>
+<label>Pembayaran</label>
+<select id="bayar"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select>
+<div class="total" id="total">Total: Rp0</div>
+<div id="ringkasanHpp" class="small"></div>
+<button class="green" style="width:100%;margin-top:10px" onclick="simpan()">SIMPAN TRANSAKSI</button>
+</div>
+</section>
 
-<h3 class="section">Sumber Pesanan</h3>
-<select id="sumber">
-<option>Penjualan Langsung</option>
-<option>GoFood</option>
-<option>GrabFood</option>
-<option>ShopeeFood</option>
-</select>
-
-<h3 class="section">Metode Pembayaran</h3>
-<select id="bayar">
-<option>Tunai</option>
-<option>Transfer</option>
-<option>QRIS</option>
-</select>
-
-<button class="full" onclick="simpan()">SIMPAN TRANSAKSI</button>
-<button class="full secondary" onclick="kosongkan()">Kosongkan Keranjang</button>
+<section id="stok" class="hidden">
+<div class="panel">
+<h2>Stok Bahan Seafood</h2>
+<p class="small">Masukkan jumlah stok awal atau stok belanja. Satuan semua bahan adalah kilogram (kg).</p>
+<div id="daftarStok"></div>
+</div>
+<div class="panel">
+<h2>Biaya Tambahan per Menu</h2>
+<p class="small">Isi biaya saus, kemasan, dan biaya lain per porsi. Isi 0 jika belum ingin dihitung.</p>
+<div id="biayaMenu"></div>
+<button class="green" onclick="simpanBiaya()">SIMPAN BIAYA TAMBAHAN</button>
+</div>
+<div class="panel">
+<h2>Perkiraan HPP dan Laba per Menu</h2>
+<div id="tabelHpp"></div>
 </div>
 </section>
 
 <section id="riwayat" class="hidden">
-<h3 class="section">Riwayat Penjualan</h3>
-<div id="history"></div>
+<div class="panel">
+<h2>Riwayat Transaksi</h2>
+<div id="daftarRiwayat"></div>
+</div>
 </section>
-
-<p class="note">Kerang Juragan POS • Versi 1.0</p>
 </main>
 
 <script>
 const menu=[
-["Kerang Hijau Saus Padang 500 g",25000],
-["Kerang Dara Saus Padang 500 g",38000],
-["Mix Hijau 300 g + Dara 250 g",50000],
-["Mix Komplit + Kepiting + Udang + Cumi",80000],
-["Mix Hijau + Dara + Kepiting",65000],
-["Mix Hijau + Dara + Udang",65000],
-["Mix Hijau + Dara + Cumi",65000]
+{nama:"Kerang Hijau Saus Padang 500 g",harga:25000,resep:{hijau:.5}},
+{nama:"Kerang Dara Saus Padang 500 g",harga:38000,resep:{dara:.5}},
+{nama:"Mix Hijau 300 g + Dara 250 g",harga:50000,resep:{hijau:.3,dara:.25}},
+{nama:"Mix Komplit + Kepiting + Udang + Cumi",harga:80000,resep:{hijau:.3,dara:.25,kepiting:.11,udang:.1,cumi:.1}},
+{nama:"Mix Hijau + Dara + Kepiting",harga:65000,resep:{hijau:.3,dara:.25,kepiting:.11}},
+{nama:"Mix Hijau + Dara + Udang",harga:65000,resep:{hijau:.3,dara:.35,udang:.1}},
+{nama:"Mix Hijau + Dara + Cumi",harga:65000,resep:{hijau:.3,dara:.25,cumi:.1}}
 ];
-
-let cart={};
+const bahan={
+hijau:{nama:"Kerang hijau",harga:8000,stok:0},
+dara:{nama:"Kerang dara",harga:22000,stok:0},
+cumi:{nama:"Cumi",harga:95000,stok:0},
+udang:{nama:"Udang",harga:95000,stok:0},
+kepiting:{nama:"Kepiting",harga:125000,stok:0}
+};
+let keranjang={};
+let stok=JSON.parse(localStorage.getItem("kj_stok")||"null")||Object.fromEntries(Object.keys(bahan).map(k=>[k,0]));
+let biaya=JSON.parse(localStorage.getItem("kj_biaya")||"null")||Array(menu.length).fill(0);
 let transaksi=JSON.parse(localStorage.getItem("kj_transaksi")||"[]");
-const rupiah=n=>"Rp"+Number(n).toLocaleString("id-ID");
 
-function tampilMenu(){
- document.getElementById("products").innerHTML=menu.map((m,i)=>`
- <div class="product">
- <small>MENU ${i+1}</small>
- <strong>${m[0]}</strong>
- <div class="price">${rupiah(m[1])}</div>
- <button onclick="tambah(${i})">+ TAMBAH</button>
- </div>`).join("");
+function rupiah(n){return "Rp"+Math.round(n||0).toLocaleString("id-ID")}
+function hppMenu(i){
+ let h=biaya[i]||0;
+ for(let k in menu[i].resep)h+=menu[i].resep[k]*bahan[k].harga;
+ return h;
 }
-
-function tambah(i){
- cart[i]=(cart[i]||0)+1;
- tampilCart();
+function simpanStok(){localStorage.setItem("kj_stok",JSON.stringify(stok))}
+function halaman(n){
+ ["kasir","stok","riwayat"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==n));
+ render();
 }
-
-function ubah(i,n){
- cart[i]=(cart[i]||0)+n;
- if(cart[i]<=0)delete cart[i];
- tampilCart();
+function renderMenu(){
+ document.getElementById("daftarMenu").innerHTML=menu.map((m,i)=>`
+ <div class="menuitem"><div><b>${m.nama}</b><br><span class="price">${rupiah(m.harga)}</span><br><span class="small">HPP: ${rupiah(hppMenu(i))} • Laba: ${rupiah(m.harga-hppMenu(i))}</span></div>
+ <button onclick="tambah(${i})">Tambah +</button></div>`).join("");
 }
-
-function totalHarga(){
- return Object.keys(cart).reduce((s,i)=>s+menu[i][1]*cart[i],0);
+function tambah(i){keranjang[i]=(keranjang[i]||0)+1;renderKeranjang()}
+function ubah(i,n){keranjang[i]=(keranjang[i]||0)+n;if(keranjang[i]<=0)delete keranjang[i];renderKeranjang()}
+function renderKeranjang(){
+ let isi=Object.keys(keranjang);
+ let total=0,hpp=0;
+ document.getElementById("keranjang").innerHTML=isi.length?isi.map(x=>{
+ let i=Number(x),q=keranjang[i];total+=menu[i].harga*q;hpp+=hppMenu(i)*q;
+ return `<div class="menuitem"><div>${menu[i].nama}<br>${rupiah(menu[i].harga)} × ${q}</div><div><button onclick="ubah(${i},-1)">−</button> <button onclick="ubah(${i},1)">+</button></div></div>`;
+ }).join(""):"Belum ada pesanan.";
+ document.getElementById("total").textContent="Total: "+rupiah(total);
+ document.getElementById("ringkasanHpp").textContent="Total HPP: "+rupiah(hpp)+" | Perkiraan laba kotor: "+rupiah(total-hpp);
 }
-
-function tampilCart(){
- let isi=Object.keys(cart);
- document.getElementById("cart").innerHTML=isi.length?isi.map(i=>`
- <div class="cartrow">
- <div>${menu[i][0]}<br><b>${rupiah(menu[i][1]*cart[i])}</b></div>
- <div class="qty">
- <button onclick="ubah(${i},-1)">−</button>
- ${cart[i]}
- <button onclick="ubah(${i},1)">+</button>
- </div>
- </div>`).join(""):"Keranjang masih kosong.";
- document.getElementById("total").textContent=rupiah(totalHarga());
-}
-
-function kosongkan(){
- cart={};
- tampilCart();
-}
-
 function simpan(){
- if(!Object.keys(cart).length){
- alert("Pilih menu terlebih dahulu!");
- return;
- }
- const data={
- id:Date.now(),
- tanggal:new Date().toISOString(),
- sumber:document.getElementById("sumber").value,
- bayar:document.getElementById("bayar").value,
- total:totalHarga(),
- item:Object.keys(cart).map(i=>({
- nama:menu[i][0],jumlah:cart[i],harga:menu[i][1]
- }))
- };
- transaksi.push(data);
- localStorage.setItem("kj_transaksi",JSON.stringify(transaksi));
- alert("Transaksi berhasil disimpan! Total "+rupiah(data.total));
- kosongkan();
- tampilSemua();
+ let isi=Object.keys(keranjang);if(!isi.length){alert("Keranjang masih kosong.");return}
+ for(let x of isi){let m=menu[Number(x)];for(let k in m.resep){if((stok[k]||0)<m.resep[k]*keranjang[x]){alert("Stok "+bahan[k].nama+" tidak cukup. Silakan periksa stok.");return}}}
+ let total=0,hpp=0,items=[];
+ isi.forEach(x=>{
+ let i=Number(x),q=keranjang[i];total+=menu[i].harga*q;hpp+=hppMenu(i)*q;
+ items.push({nama:menu[i].nama,qty:q,harga:menu[i].harga,hpp:hppMenu(i)});
+ for(let k in menu[i].resep)stok[k]-=menu[i].resep[k]*q;
+ });
+ transaksi.unshift({tanggal:new Date().toLocaleString("id-ID"),sumber:document.getElementById("sumber").value,pembayaran:document.getElementById("bayar").value,total,hpp,laba:total-hpp,items});
+ localStorage.setItem("kj_transaksi",JSON.stringify(transaksi));simpanStok();keranjang={};render();
+ alert("Transaksi berhasil disimpan dan stok terpotong.");
 }
-
-function tampilSemua(){
- let hari=new Date().toDateString();
- let hariIni=transaksi.filter(t=>new Date(t.tanggal).toDateString()===hari);
- document.getElementById("omzet").textContent=rupiah(hariIni.reduce((s,t)=>s+t.total,0));
- document.getElementById("jumlah").textContent=hariIni.length;
- document.getElementById("history").innerHTML=transaksi.length?
- [...transaksi].reverse().map(t=>`
- <div class="panel" style="margin-bottom:10px">
- <b>${rupiah(t.total)}</b>
- <p>${new Date(t.tanggal).toLocaleString("id-ID")}</p>
- <p>${t.sumber} • ${t.bayar}</p>
- ${t.item.map(x=>x.nama+" × "+x.jumlah).join("<br>")}
- </div>`).join(""):"Belum ada transaksi.";
+function renderStok(){
+ document.getElementById("daftarStok").innerHTML=Object.keys(bahan).map(k=>`
+ <div class="menuitem"><div><b>${bahan[k].nama}</b><br><span class="small">Harga modal: ${rupiah(bahan[k].harga)}/kg • Stok: ${(stok[k]||0).toFixed(2)} kg</span></div>
+ <div style="max-width:130px"><input type="number" min="0" step="0.01" id="tambah_${k}" placeholder="Tambah kg"><button onclick="tambahStok('${k}')" style="width:100%">Tambah</button></div></div>`).join("");
 }
-
-function halaman(p){
- document.getElementById("kasir").classList.toggle("hidden",p!=="kasir");
- document.getElementById("riwayat").classList.toggle("hidden",p!=="riwayat");
- document.getElementById("navKasir").classList.toggle("active",p==="kasir");
- document.getElementById("navRiwayat").classList.toggle("active",p==="riwayat");
+function tambahStok(k){
+ let n=Number(document.getElementById("tambah_"+k).value);if(n<=0){alert("Masukkan jumlah kg yang benar.");return}
+ stok[k]=(stok[k]||0)+n;simpanStok();renderStok();renderMenu();renderHpp();
 }
-tampilMenu();
-tampilCart();
-tampilSemua();
+function renderBiaya(){
+ document.getElementById("biayaMenu").innerHTML=menu.map((m,i)=>`<label>${m.nama}</label><input type="number" min="0" id="biaya_${i}" value="${biaya[i]||0}" placeholder="Biaya tambahan Rp per porsi">`).join("");
+}
+function simpanBiaya(){
+ biaya=menu.map((m,i)=>Math.max(0,Number(document.getElementById("biaya_"+i).value)||0));
+ localStorage.setItem("kj_biaya",JSON.stringify(biaya));render();alert("Biaya tambahan disimpan.");
+}
+function renderHpp(){
+ document.getElementById("tabelHpp").innerHTML=`<table><tr><th>Menu</th><th>HPP</th><th>Laba kotor</th></tr>${menu.map((m,i)=>`<tr><td>${m.nama}<br><span class="small">Jual ${rupiah(m.harga)}</span></td><td>${rupiah(hppMenu(i))}</td><td>${rupiah(m.harga-hppMenu(i))}</td></tr>`).join("")}</table>`;
+}
+function renderRiwayat(){
+ document.getElementById("daftarRiwayat").innerHTML=transaksi.length?transaksi.map(t=>`
+ <div class="menuitem"><div><b>${t.tanggal||"-"}</b><br><span class="small">${t.sumber||"-"} • ${t.pembayaran||"-"}</span><br>${(t.items||[]).map(a=>`${a.nama} × ${a.qty}`).join("<br>")}<br><span class="small">HPP ${rupiah(t.hpp||0)} • Laba ${rupiah(t.laba||((t.total||0)-(t.hpp||0)))}</span></div><b>${rupiah(t.total)}</b></div>`).join(""):"Belum ada transaksi.";
+}
+function render(){renderMenu();renderKeranjang();renderStok();renderBiaya();renderHpp();renderRiwayat()}
+render();
 </script>
 </body>
 </html>
-
-
