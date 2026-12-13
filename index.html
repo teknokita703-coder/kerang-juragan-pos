@@ -83,6 +83,7 @@ td,th{padding:8px 4px;border-bottom:1px solid #eee;text-align:left}
 <h3>Rekap Penjualan dan Keuntungan</h3>
 <p class="small">Rekap berdasarkan seluruh transaksi yang tersimpan di HP ini.</p>
 <div id="rekap"></div>
+ <div id="rekapBulanan"></div>
 </div>
 <div class="panel">
 
@@ -452,9 +453,79 @@ function renderRiwayatPengeluaran(){
   `;
 }
 
+function renderLaporanBulanan(){
+  const transaksi = JSON.parse(localStorage.getItem("kj_transaksi") || "[]");
+  const pengeluaran = JSON.parse(localStorage.getItem("kj_pengeluaran") || "[]");
+
+  const sekarang = new Date();
+  const bulan = sekarang.getMonth();
+  const tahun = sekarang.getFullYear();
+
+  function cocokBulan(tanggal){
+    if(!tanggal) return false;
+
+    let m = String(tanggal).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if(m){
+      return Number(m[2]) - 1 === bulan && Number(m[3]) === tahun;
+    }
+
+    m = String(tanggal).match(/^(\d{4})-(\d{2})/);
+    if(m){
+      return Number(m[2]) - 1 === bulan && Number(m[1]) === tahun;
+    }
+
+    return false;
+  }
+
+  const dataBulan = transaksi.filter(t =>
+    cocokBulan(t.tanggalISO || t.tanggal)
+  );
+
+  const biayaBulan = pengeluaran.filter(p =>
+    cocokBulan(p.tanggal)
+  );
+
+  let omzet = 0, hpp = 0, potongan = 0, laba = 0, biaya = 0;
+
+  dataBulan.forEach(t => {
+    omzet += Number(t.total || 0);
+    hpp += Number(t.hpp || 0);
+    potongan += Number(t.potongan || 0);
+    laba += Number(t.laba || 0);
+  });
+
+  biayaBulan.forEach(p => {
+    biaya += Number(p.nominal || 0);
+  });
+
+  const bersih = laba - biaya;
+  const namaBulan = sekarang.toLocaleDateString("id-ID", {
+    month:"long",
+    year:"numeric"
+  });
+
+  const tempat = document.getElementById("rekapBulanan");
+  if(!tempat) return;
+
+  tempat.innerHTML = `
+    <hr>
+    <h3>Laporan Bulanan: ${namaBulan}</h3>
+    <p>Jumlah transaksi: <b>${dataBulan.length}</b></p>
+    <p>Omzet: <b>Rp${omzet.toLocaleString("id-ID")}</b></p>
+    <p>Total HPP: <b>Rp${hpp.toLocaleString("id-ID")}</b></p>
+    <p>Potongan aplikasi: <b>Rp${potongan.toLocaleString("id-ID")}</b></p>
+    <p>Laba sebelum pengeluaran: <b>Rp${laba.toLocaleString("id-ID")}</b></p>
+    <p>Total pengeluaran: <b>Rp${biaya.toLocaleString("id-ID")}</b></p>
+    <hr>
+    <h3>Keuntungan Bersih Bulan Ini</h3>
+    <h2>Rp${bersih.toLocaleString("id-ID")}</h2>
+  `;
+}
+
  function render(){
  renderMenu();renderKeranjang();renderStok();renderBiaya();renderHpp();renderLaporan();renderRiwayat();
 }renderRiwayatPengeluaran();
+ renderLaporanBulanan();
 render();
 </script>
 </body>
