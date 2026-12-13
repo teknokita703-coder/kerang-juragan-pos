@@ -362,6 +362,7 @@ function simpanPengeluaran(){
   document.getElementById("nominalPengeluaran").value = "";
 
   renderLaporan();
+ renderRiwayatPengeluaran();
   alert("Pengeluaran berhasil disimpan");
 }
 
@@ -453,7 +454,7 @@ function renderRiwayatPengeluaran(){
 
  function render(){
  renderMenu();renderKeranjang();renderStok();renderBiaya();renderHpp();renderLaporan();renderRiwayat();
-}
+}renderRiwayatPengeluaran();
 render();
 </script>
 </body>
