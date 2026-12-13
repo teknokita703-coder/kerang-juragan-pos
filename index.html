@@ -417,6 +417,40 @@ function renderLaporan(){
       : "<p>Belum ada pengeluaran hari ini.</p>");
 }
 
+
+function renderRiwayatPengeluaran(){
+  const data = JSON.parse(localStorage.getItem("kj_pengeluaran") || "[]");
+
+  const daftar = document.getElementById("riwayatPengeluaran");
+  if(!daftar) return;
+
+  if(data.length === 0){
+    daftar.innerHTML = "<p>Belum ada riwayat pengeluaran.</p>";
+    return;
+  }
+
+  const urut = [...data].reverse();
+  let total = 0;
+
+  urut.forEach(p => {
+    total += Number(p.nominal || 0);
+  });
+
+  daftar.innerHTML = `
+    <hr>
+    <h3>Riwayat Semua Pengeluaran</h3>
+    <p>Total pengeluaran: <b>Rp${total.toLocaleString("id-ID")}</b></p>
+    ${urut.map(p => `
+      <p>
+        <b>${p.tanggal}</b><br>
+        ${p.jenis} - ${p.keterangan || "-"}<br>
+        Rp${Number(p.nominal).toLocaleString("id-ID")}
+      </p>
+      <hr>
+    `).join("")}
+  `;
+}
+
  function render(){
  renderMenu();renderKeranjang();renderStok();renderBiaya();renderHpp();renderLaporan();renderRiwayat();
 }
