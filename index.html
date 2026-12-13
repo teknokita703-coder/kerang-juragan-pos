@@ -84,6 +84,7 @@ td,th{padding:8px 4px;border-bottom:1px solid #eee;text-align:left}
 <p class="small">Rekap berdasarkan seluruh transaksi yang tersimpan di HP ini.</p>
 <div id="rekap"></div>
  <div id="rekapBulanan"></div>
+ <div id="rekapPlatform"></div>
 </div>
 <div class="panel">
 
@@ -523,9 +524,54 @@ function renderLaporanBulanan(){
 }
 
  function render(){
+  
+function renderLaporanPlatform(){
+  const transaksi = JSON.parse(localStorage.getItem("kj_transaksi") || "[]");
+  const sekarang = new Date();
+  const bulanIni = sekarang.getFullYear()+"-"+String(sekarang.getMonth()+1).padStart(2,"0");
+
+  const daftar = transaksi.filter(t => {
+    let tanggal = t.tanggalISO || tanggalKey(t);
+    return tanggal.startsWith(bulanIni);
+  });
+
+  const namaPlatform = ["Langsung","GoFood","GrabFood","ShopeeFood"];
+  let hasil = "";
+
+  namaPlatform.forEach(nama => {
+    const data = daftar.filter(t => t.source === nama);
+
+    let omzet = 0, hpp = 0, potongan = 0, keuntungan = 0;
+
+    data.forEach(t => {
+      omzet += Number(t.total || 0);
+      hpp += Number(t.hpp || 0);
+      potongan += Number(t.potongan || 0);
+      keuntungan += Number(t.laba || 0);
+    });
+
+    hasil += `
+      <div class="panel">
+        <h3>${nama}</h3>
+        <p>Jumlah transaksi: <b>${data.length}</b></p>
+        <p>Omzet: Rp${omzet.toLocaleString("id-ID")}</p>
+        <p>HPP: Rp${hpp.toLocaleString("id-ID")}</p>
+        <p>Potongan aplikasi: Rp${potongan.toLocaleString("id-ID")}</p>
+        <p>Keuntungan sebelum pengeluaran: <b>Rp${keuntungan.toLocaleString("id-ID")}</b></p>
+      </div>
+    `;
+  });
+
+  const tempat = document.getElementById("rekapPlatform");
+  if(tempat){
+    tempat.innerHTML = "<hr><h3>Laporan Keuntungan per Platform Bulan Ini</h3>" + hasil;
+  }
+}
+
  renderMenu();renderKeranjang();renderStok();renderBiaya();renderHpp();renderLaporan();renderRiwayat();
 }renderRiwayatPengeluaran();
  renderLaporanBulanan();
+ renderLaporanPlatform();
 render();
 </script>
 </body>
