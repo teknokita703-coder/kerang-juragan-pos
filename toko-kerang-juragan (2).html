@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b5121b">
+<meta name="description" content="Kerang Juragan — seafood saus Padang, fresh, gurih, dan siap dinikmati. Pesan langsung via WhatsApp.">
+<title>Kerang Juragan | Seafood Saus Padang</title>
+<style>
+:root{--red:#b5121b;--deep:#780b12;--yellow:#ffc928;--cream:#fff8e8;--ink:#281b18;--muted:#76645d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--ink)}
+header{background:var(--red);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0002}
+.nav{max-width:1100px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;font-size:21px;letter-spacing:.5px}.brand span{color:var(--yellow)}
+nav a{color:#fff;text-decoration:none;font-weight:700;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(120deg,#7e0b12ed,#b5121bed),radial-gradient(circle at 80% 20%,#ffc92855,transparent 35%);color:#fff;padding:76px 20px 70px}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.kicker{color:var(--yellow);font-weight:900;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;margin:13px 0 18px;font-weight:900}
+.hero p{font-size:18px;line-height:1.6;max-width:570px;color:#fff1e8}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:14px 20px;border-radius:12px;text-decoration:none;font-weight:800}
+.btn-yellow{background:var(--yellow);color:#3b190d}.btn-outline{border:2px solid #ffffffa8;color:white}
+.hero-art{background:var(--yellow);border-radius:28px;padding:18px;transform:rotate(2deg);box-shadow:0 18px 40px #0003}
+.hero-art img{width:100%;height:280px;object-fit:cover;border-radius:18px;display:block}
+.hero-art small{display:block;color:#54220e;font-weight:900;text-align:center;padding:12px 5px 3px}
+section{padding:64px 20px}.wrap{max-width:1100px;margin:auto}
+.section-head{text-align:center;margin-bottom:30px}.section-head .kicker{color:var(--red)}
+h2{font-size:clamp(28px,4vw,40px);margin:9px 0;color:var(--deep)}
+.section-head p{color:var(--muted);margin:0}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.menu-card{border:1px solid #f0dfd4;border-radius:18px;overflow:hidden;background:white;box-shadow:0 8px 24px #4b1b0b0b}
+.menu-photo{height:150px;background:linear-gradient(135deg,#ffd75b,#c31c20);display:flex;align-items:center;justify-content:center;font-size:58px}
+.menu-body{padding:18px}.menu-body h3{margin:0 0 8px;font-size:18px}.menu-body p{color:var(--muted);font-size:14px;line-height:1.45;min-height:40px;margin:0 0 14px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:900;color:var(--red);font-size:19px}
+.order{font-size:12px;text-decoration:none;background:var(--red);color:#fff;padding:9px 12px;border-radius:9px;font-weight:800}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:20px}
+.why{background:var(--cream)}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{background:#fff;border-radius:16px;padding:22px;text-align:center}.feature b{display:block;margin:10px 0 6px}.feature p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.platforms{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.platforms span{background:#fff2d0;border:1px solid #f2d98e;border-radius:30px;padding:11px 16px;font-weight:800;color:#60300d}
+.cta{background:var(--red);color:#fff;text-align:center}.cta h2{color:#fff}.cta p{color:#ffe9df;line-height:1.6}
+footer{background:#2b1715;color:#f9e9df;padding:28px 20px;text-align:center;font-size:13px}
+footer strong{color:var(--yellow)}
+.float{position:fixed;right:18px;bottom:18px;background:#168b48;color:#fff;text-decoration:none;font-weight:900;padding:14px 17px;border-radius:50px;box-shadow:0 5px 18px #0003;z-index:8}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr}.hero{padding-top:55px}.hero-art{max-width:440px}.menu-grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:9px;font-size:12px}.features{grid-template-columns:1fr}}
+@media(max-width:480px){.menu-grid{grid-template-columns:1fr}.nav{padding:12px}.brand{font-size:18px}nav a{margin-left:7px}.hero-art img{height:210px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">KERANG <span>JURAGAN</span></div><nav><a href="#menu">Menu</a><a href="#tentang">Tentang</a><a href="#pesan">Pesan</a></nav></div></header>
+<main>
+<section class="hero"><div class="hero-inner">
+<div><div class="kicker">Seafood pilihan • Saus Padang</div><h1>RASAKAN<br>LAUTNYA,<br><span style="color:#ffc928">NIKMATI</span><br>SAUSNYA!</h1>
+<p>Kerang dan seafood dengan racikan saus Padang yang gurih, pedas sedang, dan bikin ingin nambah. Yuk, pesan Kerang Juragan!</p>
+<div class="actions"><a class="btn btn-yellow" href="https://wa.me/6282213840101?text=Halo%20Kerang%20Juragan%2C%20saya%20mau%20pesan.">Pesan via WhatsApp</a><a class="btn btn-outline" href="#menu">Lihat Menu</a></div></div>
+<div class="hero-art"><img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1000&q=85" alt="Hidangan seafood"><small>SEAFOOD LEZAT • KERANG JURAGAN</small></div>
+</div></section>
+<section id="menu"><div class="wrap"><div class="section-head"><div class="kicker">Pilihan favorit</div><h2>Menu Kerang Juragan</h2><p>Pilih menu favoritmu, lalu pesan langsung.</p></div>
+<div class="menu-grid">
+<article class="menu-card"><div class="menu-photo">🦪</div><div class="menu-body"><h3>Kerang Hijau Saus Padang</h3><p>Kerang hijau 500 gram dengan saus Padang racikan.</p><div class="price-row"><span class="price">Rp25.000</span><a class="order" href="https://wa.me/6282213840101?text=Saya%20pesan%20Kerang%20Hijau%20Saus%20Padang">Pesan</a></div></div></article>
+<article class="menu-card"><div class="menu-photo">🐚</div><div class="menu-body"><h3>Kerang Dara Saus Padang</h3><p>Kerang dara 500 gram, gurih dan nikmat.</p><div class="price-row"><span class="price">Rp38.000</span><a class="order" href="https://wa.me/6282213840101?text=Saya%20pesan%20Kerang%20Dara%20Saus%20Padang">Pesan</a></div></div></article>
+<article class="menu-card"><div class="menu-photo">🍲</div><div class="menu-body"><h3>Mix Kerang</h3><p>Kerang hijau 300 g + kerang dara 250 g.</p><div class="price-row"><span class="price">Rp50.000</span><a class="order" href="https://wa.me/6282213840101?text=Saya%20pesan%20Mix%20Kerang">Pesan</a></div></div></article>
+<article class="menu-card"><div class="menu-photo">🦀</div><div class="menu-body"><h3>Mix Kerang + Kepiting</h3><p>Mix kerang dengan 1 ekor kepiting.</p><div class="price-row"><span class="price">Rp65.000</span><a class="order" href="https://wa.me/6282213840101?text=Saya%20pesan%20Mix%20Kerang%20Kepiting">Pesan</a></div></div></article>
+<article class="menu-card"><div class="menu-photo">🦐</div><div class="menu-body"><h3>Mix Kerang + Udang</h3><p>Kerang hijau, kerang dara, dan udang.</p><div class="price-row"><span class="price">Rp65.000</span><a class="order" href="https://wa.me/6282213840101?text=Saya%20pesan%20Mix%20Kerang%20Udang">Pesan</a></div></div></article>
+<article class="menu-card"><div class="menu-photo">🦑</div><div class="menu-body"><h3>Mix Kerang + Cumi</h3><p>Kerang hijau, kerang dara, dan cumi.</p><div class="price-row"><span class="price">Rp65.000</span><a class="order" href="https://wa.me/6282213840101?text=Saya%20pesan%20Mix%20Kerang%20Cumi">Pesan</a></div></div></article>
+<article class="menu-card"><div class="menu-photo">👑</div><div class="menu-body"><h3>Mix Seafood Komplit</h3><p>Kerang, kepiting, udang, dan cumi dalam satu sajian.</p><div class="price-row"><span class="price">Rp80.000</span><a class="order" href="https://wa.me/6282213840101?text=Saya%20pesan%20Mix%20Seafood%20Komplit">Pesan</a></div></div></article>
+</div><p class="note">Harga dan ketersediaan menu dapat dikonfirmasi kembali melalui WhatsApp.</p></div></section>
+<section class="why" id="tentang"><div class="wrap"><div class="section-head"><div class="kicker">Kenapa Kerang Juragan?</div><h2>Seafood buat momen makan makin seru</h2><p>Rasa mantap, pilihan menu beragam, tinggal pesan.</p></div><div class="features">
+<div class="feature"><div style="font-size:32px">🦪</div><b>Pilihan Seafood</b><p>Ada kerang hijau, kerang dara, kepiting, udang, dan cumi.</p></div>
+<div class="feature"><div style="font-size:32px">🌶️</div><b>Saus Padang Racikan</b><p>Saus gurih dengan sensasi pedas yang nikmat.</p></div>
+<div class="feature"><div style="font-size:32px">📲</div><b>Mudah Dipesan</b><p>Hubungi kami lewat WhatsApp atau pesan melalui aplikasi.</p></div>
+</div><div class="platforms"><span>GoFood</span><span>GrabFood</span><span>ShopeeFood</span></div></div></section>
+<section class="cta" id="pesan"><div class="wrap"><div class="kicker">Lapar? Saatnya seafood!</div><h2>Yuk, pesan sekarang</h2><p>Chat Kerang Juragan untuk tanya menu, stok, dan pemesanan.</p><a class="btn btn-yellow" href="https://wa.me/6282213840101?text=Halo%20Kerang%20Juragan%2C%20saya%20mau%20pesan.">WhatsApp 0822-1384-0101</a></div></section>
+</main>
+<footer><strong>KERANG JURAGAN</strong><br>Seafood Saus Padang • Pesan: 0822-1384-0101<br><span style="opacity:.7">Terima kasih sudah mendukung usaha kami.</span></footer>
+<a class="float" href="https://wa.me/6282213840101?text=Halo%20Kerang%20Juragan%2C%20saya%20mau%20pesan.">WhatsApp</a>
+</body></html>
