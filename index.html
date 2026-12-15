@@ -540,6 +540,67 @@ function renderLaporanBulanan(){
   `;
 }
 
+ 
+function renderLaporanTanggal(){
+  const awal = document.getElementById("tanggalAwal").value;
+  const akhir = document.getElementById("tanggalAkhir").value;
+
+  if(!awal || !akhir){
+    alert("Pilih tanggal awal dan tanggal akhir");
+    return;
+  }
+
+  if(awal > akhir){
+    alert("Tanggal awal tidak boleh melebihi tanggal akhir");
+    return;
+  }
+
+  const transaksi = JSON.parse(localStorage.getItem("kj_transaksi") || "[]");
+  const pengeluaran = JSON.parse(localStorage.getItem("kj_pengeluaran") || "[]");
+
+  const data = transaksi.filter(t => {
+    const tanggal = tanggalKey(t);
+    return tanggal >= awal && tanggal <= akhir;
+  });
+
+  const biaya = pengeluaran.filter(p =>
+    p.tanggal >= awal && p.tanggal <= akhir
+  );
+
+  let omzet = 0;
+  let hpp = 0;
+  let potongan = 0;
+  let laba = 0;
+  let totalBiaya = 0;
+
+  data.forEach(t => {
+    omzet += Number(t.total || 0);
+    hpp += Number(t.hpp || 0);
+    potongan += Number(t.potongan || 0);
+    laba += Number(t.laba || 0);
+  });
+
+  biaya.forEach(p => {
+    totalBiaya += Number(p.nominal || 0);
+  });
+
+  const bersih = laba - totalBiaya;
+
+  document.getElementById("hasilLaporanTanggal").innerHTML = `
+    <hr>
+    <h3>Hasil Laporan Periode</h3>
+    <p>Jumlah transaksi: <b>${data.length}</b></p>
+    <p>Omzet: Rp${omzet.toLocaleString("id-ID")}</p>
+    <p>HPP: Rp${hpp.toLocaleString("id-ID")}</p>
+    <p>Potongan aplikasi: Rp${potongan.toLocaleString("id-ID")}</p>
+    <p>Laba sebelum pengeluaran: Rp${laba.toLocaleString("id-ID")}</p>
+    <p>Total pengeluaran: Rp${totalBiaya.toLocaleString("id-ID")}</p>
+    <hr>
+    <h3>Keuntungan Bersih</h3>
+    <h2>Rp${bersih.toLocaleString("id-ID")}</h2>
+  `;
+}
+
  function render(){
   
 function renderLaporanPlatform(){
