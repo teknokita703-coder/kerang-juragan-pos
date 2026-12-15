@@ -85,6 +85,23 @@ td,th{padding:8px 4px;border-bottom:1px solid #eee;text-align:left}
 <div id="rekap"></div>
  <div id="rekapBulanan"></div>
  <div id="rekapPlatform"></div>
+ 
+<div class="panel">
+  <h3>Laporan Berdasarkan Tanggal</h3>
+
+  <label>Tanggal awal</label>
+  <input type="date" id="tanggalAwal">
+
+  <label>Tanggal akhir</label>
+  <input type="date" id="tanggalAkhir">
+
+  <button class="green" style="width:100%" onclick="renderLaporanTanggal()">
+    TAMPILKAN LAPORAN
+  </button>
+
+  <div id="hasilLaporanTanggal"></div>
+</div>
+
 </div>
 <div class="panel">
 
